@@ -19,31 +19,18 @@ MUNDIABUS centralise les informations de transport du campus : trajets attribué
 | [Architecture](docs/ARCHITECTURE.md) · [Conformité RG01–RG20](docs/CONFORMITE_RG.md) | Modèle de données, règles et preuves |
 | [Validation](docs/VALIDATION.md) · [Guide de démonstration](docs/DEMONSTRATION.md) | Tests, scénarios, instructions et limites |
 
-## Aperçu de l'application
+## Parcours de l'application
 
-Captures réelles du projet développé, prises le 30 décembre 2026 dans Edge au format mobile (390 × 844). Les comptes et horaires affichés sont des données de démonstration.
+| Parcours | Résultat attendu dans l'interface |
+| --- | --- |
+| Accueil étudiant | Prochain départ, destination du campus, annonce et accès à la simulation. |
+| Trajet attribué | Itinéraire personnel, arrêts ordonnés, horaires et carte. |
+| Mode hors connexion | Informations de trajet déjà consultées disponibles ; simulation suspendue. |
+| GPS du matin, cours, soir | 06h–09h : aller ; 09h–16h : message des cours ; 16h–19h : retour ; 19h–06h : service fermé. |
+| Administration | Tableau de bord, lignes, arrêts, bus, horaires, comptes, annonces et réclamations. |
+| Affectation et occupation | L01 : 48/48 passagers, COMPLET ; réaffectation vers L02 : 19/48, soit 29 places libres. |
 
-### Parcours étudiant
-
-| Accueil personnel | Trajet attribué | Hors connexion |
-| :---: | :---: | :---: |
-| <img src="docs/captures-demo/student-home.png" alt="Accueil étudiant" width="220"> | <img src="docs/captures-demo/student-line.png" alt="Itinéraire et arrêts" width="220"> | <img src="docs/captures-demo/student-offline.png" alt="Mode hors connexion" width="220"> |
-| Prochain départ, annonce, accès au GPS | Arrêts ordonnés, horaires et carte | Cache des informations autorisées ; GPS suspendu |
-
-### GPS simulé
-
-| 06h–09h : matin | 09h–16h : cours | 16h–19h : soir |
-| :---: | :---: | :---: |
-| <img src="docs/captures-demo/gps-matin.png" alt="Simulation GPS du matin" width="220"> | <img src="docs/captures-demo/gps-cours.png" alt="Message pendant les cours" width="220"> | <img src="docs/captures-demo/gps-soir.png" alt="Simulation GPS du soir" width="220"> |
-
-Service fermé de 19h à 06h. Carte OpenStreetMap si disponible, fond schématique de secours. Le déplacement est calculé à partir d'horaires fictifs ou d'une simulation manuelle.
-
-### Administration, affectation et occupation
-
-| Tableau de bord | Gestion des comptes | Bus complet | Après réaffectation |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/captures-demo/admin-dashboard.png" alt="Tableau de bord administrateur" width="170"> | <img src="docs/captures-demo/admin-students.png" alt="Gestion des étudiants" width="170"> | <img src="docs/captures-demo/student-bus-full.png" alt="48 passagers sur 48" width="170"> | <img src="docs/captures-demo/student-reassigned.png" alt="29 places libres après réaffectation" width="170"> |
-| Gestion du réseau | Création et attribution du trajet | L01 : 48/48, COMPLET | L02 : 19/48, 29 places libres |
+Les captures authentiques de la recette sont regroupées séparément dans [docs/CAPTURES.md](docs/CAPTURES.md) ; le README reste centré sur la documentation technique.
 
 ## Fonctionnalités principales
 
