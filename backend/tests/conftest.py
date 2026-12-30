@@ -63,7 +63,7 @@ def client(database):
 @pytest.fixture
 def headers(client):
     result = {}
-    for key, email in [('admin', 'admin@transport.demo.ma'), ('sara', 'sara.bennani@etudiant.demo.ma'), ('yassine', 'yassine.amrani@etudiant.demo.ma')]:
+    for key, email in [('admin', 'admin@transport.demo.ma'), ('sara', 'sara.bennani@mundiapolis.ma'), ('yassine', 'yassine.amrani@mundiapolis.ma')]:
         response = client.post('/api/auth/login', json={'email': email, 'password': 'Campus2026!'})
         assert response.status_code == 200, response.text
         result[key] = {'Authorization': 'Bearer ' + response.json()['access_token']}

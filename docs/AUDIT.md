@@ -18,7 +18,7 @@ administratives → nouvelles lectures étudiant ; publication/réponse → noti
   transcription des règles numérotées RG01–RG20 du rapport**. Cette correspondance
   est en attente du document.
 - E-mails différents dans MB05, MB40, MB41, MB51 : comptes synthétiques sous
-  etudiant.demo.ma et transport.demo.ma, noms fictifs de démonstration.
+  mundiapolis.ma et transport.demo.ma, noms fictifs de démonstration.
 - MB33 annonce suppression ligne + horaires ; MB53 conserve 8 départs après
   suppression : les indicateurs seront recalculés réellement. La suppression
   retire arrêts et horaires, désaffecte bus et préserve l'historique des dossiers.

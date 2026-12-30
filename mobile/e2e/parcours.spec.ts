@@ -19,7 +19,7 @@ async function login(page: Page, admin = false) {
   await page.goto('/login');
   if (admin) await page.getByRole('button', { name: 'Administration', exact: true }).click();
   await page.getByRole('button', { name: 'Remplir le compte démo', exact: true }).click();
-  await expect(page.getByLabel('Adresse e-mail universitaire', { exact: true })).toHaveValue(admin ? 'admin@transport.demo.ma' : 'sara.bennani@etudiant.demo.ma');
+  await expect(page.getByLabel('Adresse e-mail universitaire', { exact: true })).toHaveValue(admin ? 'admin@transport.demo.ma' : 'sara.bennani@mundiapolis.ma');
   await expect(page.getByLabel('Mot de passe', { exact: true })).toHaveValue('Campus2026!');
   const response = page.waitForResponse(value => value.url().endsWith('/api/auth/login') && value.request().method() === 'POST');
   await page.getByRole('button', { name: 'Se connecter', exact: true }).click();
@@ -94,7 +94,7 @@ test('administration : listes, création et suppression confirmées', async ({ p
 
 test('récupération du mot de passe explicitement simulée', async ({ page }) => {
   await page.goto('/forgot-password');
-  await page.getByLabel('Adresse e-mail', { exact: true }).fill('sara.bennani@etudiant.demo.ma');
+  await page.getByLabel('Adresse e-mail', { exact: true }).fill('sara.bennani@mundiapolis.ma');
   await page.getByRole('button', { name: 'Envoyer la demande', exact: true }).click();
   await expect(visibleText(page, 'Demande enregistrée')).toBeVisible();
   await expect(visibleText(page, 'Démonstration · aucun e-mail réel n’est envoyé.')).toBeVisible();
@@ -160,7 +160,7 @@ test('GPS étudiant : fermeture aux heures de cours et retour en soirée', async
 test('comptes étudiants : création, connexion, changement de trajet et bus complet', async ({ page, browser, request }) => {
   await login(page, true);
   const suffix = String(Date.now()).slice(-8);
-  const email = 'validation.' + suffix + '@etudiant.demo.ma';
+  const email = 'validation.' + suffix + '@mundiapolis.ma';
   const name = 'Étudiant validation ' + suffix;
   const studentContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
   await page.getByRole('button', { name: 'Étudiants', exact: true }).click();

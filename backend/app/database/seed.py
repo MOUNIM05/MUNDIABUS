@@ -42,10 +42,20 @@ def seed(db):
         exists = db.scalar(select(Schedule.id).where(Schedule.line_id == lines[index].id, Schedule.departure == time.fromisoformat(departure), Schedule.direction == direction))
         if exists is None:
             db.add(Schedule(line_id=lines[index].id, bus_id=buses[index].id, departure=time.fromisoformat(departure), arrival=time.fromisoformat(arrival), days=[0, 1, 2, 3, 4], direction=direction))
-    accounts = [('sara.bennani@etudiant.demo.ma', 'Sara Bennani', 'STUDENT', 'MB-2026-0142', lines[0].id), ('yassine.amrani@etudiant.demo.ma', 'Yassine Amrani', 'STUDENT', 'MB-2026-0143', lines[1].id), ('admin@transport.demo.ma', 'Service transport', 'ADMIN', None, None)]
+    accounts = [('sara.bennani@mundiapolis.ma', 'Sara Bennani', 'STUDENT', 'MB-2026-0142', lines[0].id), ('yassine.amrani@mundiapolis.ma', 'Yassine Amrani', 'STUDENT', 'MB-2026-0143', lines[1].id), ('admin@transport.demo.ma', 'Service transport', 'ADMIN', None, None)]
     users = []
     for email, name, role, number, line_id in accounts:
         user = db.scalar(select(User).where(User.email == email))
+        # Update only the two known demo records from the previous domain.
+        # The student number and role distinguish them from unrelated users.
+        if user is None and role == 'STUDENT':
+            legacy_email = email.replace('@mundiapolis.ma', '@etudiant.demo.ma')
+            user = db.scalar(select(User).where(
+                User.email == legacy_email, User.student_number == number, User.role == 'STUDENT'
+            ))
+            if user is not None:
+                user.email = email
+                db.flush()
         if user is None:
             user = User(email=email, full_name=name, role=role, student_number=number, line_id=line_id, password_hash=hasher.hash(DEMO_PASSWORD))
             db.add(user)

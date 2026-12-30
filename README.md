@@ -11,26 +11,110 @@ MUNDIABUS centralise les informations de transport du campus : trajets attribué
 
 | Document | Description |
 | --- | --- |
-| [Rapport technique final (PDF, 23 pages)](docs/livrables/MUNDIABUS_RAPPORT_TECHNIQUE.pdf) | Spécification, planification, architecture, UML, réalisation, sécurité, tests et démonstration |
-| [Présentation 3D V4 (PowerPoint, 24 slides)](docs/livrables/MUNDIABUS_PRESENTATION_3D_V4.pptx) | Présentation avec transitions et notes orales |
-| [Présentation 3D V4 (PDF)](docs/livrables/MUNDIABUS_PRESENTATION_3D_V4.pdf) | Support de lecture et de secours |
-| [Soutenance HTML interactive V4](docs/livrables/MUNDIABUS_SOUTENANCE_3D_V4.html) | Téléchargez le fichier puis ouvrez-le localement dans Chrome/Edge : sommaire cliquable, animations, zoom des captures et notes, sans Internet |
+| [Rapport technique final (PDF, 35 pages)](docs/livrables/MUNDIABUS_RAPPORT_TECHNIQUE_V2.pdf) | Spécification, planification, architecture, UML, réalisation, sécurité, tests et démonstration |
+| [Présentation 3D V5 (PowerPoint, 24 slides)](docs/livrables/MUNDIABUS_PRESENTATION_3D_V5.pptx) | Présentation avec transitions et notes orales |
+| [Présentation 3D V5 (PDF)](docs/livrables/MUNDIABUS_PRESENTATION_3D_V5.pdf) | Support de lecture et de secours |
+| [Soutenance HTML interactive V5](docs/livrables/MUNDIABUS_SOUTENANCE_3D_V5.html) | Téléchargez le fichier puis ouvrez-le localement dans Chrome/Edge : sommaire cliquable, animations, zoom des captures et notes, sans Internet |
 | [Dossier initial de conception (PDF)](references/MUNDIABUS.pdf) | Livrable 01 : 54 écrans Figma et règles de gestion |
 | [Architecture](docs/ARCHITECTURE.md) · [Conformité RG01–RG20](docs/CONFORMITE_RG.md) | Modèle de données, règles et preuves |
 | [Validation](docs/VALIDATION.md) · [Guide de démonstration](docs/DEMONSTRATION.md) | Tests, scénarios, instructions et limites |
 
-## Parcours de l'application
+## Interfaces de l’application : captures et explications
 
-| Parcours | Résultat attendu dans l'interface |
-| --- | --- |
-| Accueil étudiant | Prochain départ, destination du campus, annonce et accès à la simulation. |
-| Trajet attribué | Itinéraire personnel, arrêts ordonnés, horaires et carte. |
-| Mode hors connexion | Informations de trajet déjà consultées disponibles ; simulation suspendue. |
-| GPS du matin, cours, soir | 06h–09h : aller ; 09h–16h : message des cours ; 16h–19h : retour ; 19h–06h : service fermé. |
-| Administration | Tableau de bord, lignes, arrêts, bus, horaires, comptes, annonces et réclamations. |
-| Affectation et occupation | L01 : 48/48 passagers, COMPLET ; réaffectation vers L02 : 19/48, soit 29 places libres. |
+Captures authentiques du 30 décembre 2026 après la mise à jour du domaine étudiant. Les captures mobiles sont prises dans Edge (390 × 844) à partir de l’application réellement développée. Aucun écran n’est généré artificiellement ; aucune donnée personnelle réelle ni compte institutionnel n’est utilisé.
 
-Les captures authentiques de la recette sont regroupées séparément dans [docs/CAPTURES.md](docs/CAPTURES.md) ; le README reste centré sur la documentation technique.
+### 1. Authentification et espace personnel
+L’étudiant se connecte avec un identifiant fictif au format @mundiapolis.ma ; l’API vérifie le mot de passe, la session et le rôle. Les comptes ne sont pas des comptes institutionnels réels. Le profil présente le trajet attribué.
+
+| Connexion étudiant | Accueil | Profil |
+| :---: | :---: | :---: |
+| <img src="docs/captures-demo/student-login.png" alt="Connexion étudiant" width="215"> | <img src="docs/captures-demo/student-home.png" alt="Accueil" width="215"> | <img src="docs/captures-demo/student-profile.png" alt="Profil" width="215"> |
+| Adresse @mundiapolis.ma ; champ mot de passe masqué. | Prochain départ, destination, annonce et carte. | Compte, email, filière, trajet et déconnexion. |
+
+### 2. Trajet, horaires et fonctionnement hors connexion
+L’itinéraire autorisé vient du backend et les arrêts sont ordonnés. Les horaires sont filtrables par jour et sens. Le cache local ne contient que les données de trajet déjà consultées ; il reste séparé par compte.
+
+| Itinéraire | Horaires | Hors connexion |
+| :---: | :---: | :---: |
+| <img src="docs/captures-demo/student-line.png" alt="Itinéraire" width="215"> | <img src="docs/captures-demo/student-schedules.png" alt="Horaires" width="215"> | <img src="docs/captures-demo/student-offline.png" alt="Hors connexion" width="215"> |
+| Arrêts, horaires et accès GPS. | Départs et arrivées, aller/retour, jours. | Dernières données disponibles et GPS suspendu. |
+
+### 3. GPS simulé et temporalité
+Heure locale de Casablanca : 06h–09h aller, 09h–16h message des cours, 16h–19h retour, 19h–06h fermeture. OpenStreetMap si disponible et fond schématique de secours. Les bus sont animés sur un trajet fictif.
+
+| GPS matin | Temps des cours | GPS soir |
+| :---: | :---: | :---: |
+| <img src="docs/captures-demo/gps-matin.png" alt="GPS matin" width="215"> | <img src="docs/captures-demo/gps-cours.png" alt="Temps des cours" width="215"> | <img src="docs/captures-demo/gps-soir.png" alt="GPS soir" width="215"> |
+| Carte et départ vers campus. | Carte remplacée par le message. | Simulation de retour. |
+
+### 4. Simulation partagée et occupation
+L’administration peut lancer ou arrêter une simulation partagée. Le nombre de places est calculé à partir de la capacité et des passagers renseignés. Exemple de recette : 48/48 sur L01, puis 19/48 sur L02, soit 29 places libres.
+
+| Simulation partagée | L01 : complet | L02 : réaffectation |
+| :---: | :---: | :---: |
+| <img src="docs/captures-demo/student-simulation.png" alt="Simulation partagée" width="215"> | <img src="docs/captures-demo/student-bus-full.png" alt="L01 : complet" width="215"> | <img src="docs/captures-demo/student-reassigned.png" alt="L02 : réaffectation" width="215"> |
+| Marqueur animé, arrêts et estimation. | 48 passagers / 48 places. | 29 places libres ; ancien trajet inaccessible. |
+
+### 5. Communication étudiant
+Les notifications sont filtrées selon le compte. Un étudiant consulte ses réclamations, peut envoyer une demande et recevoir une réponse du service transport. Le dossier et les données restent privés.
+
+| Notifications | Mes réclamations | Formulaire |
+| :---: | :---: | :---: |
+| <img src="docs/captures-demo/student-notifications.png" alt="Notifications" width="215"> | <img src="docs/captures-demo/student-complaints.png" alt="Mes réclamations" width="215"> | <img src="docs/captures-demo/student-complaint-form.png" alt="Formulaire" width="215"> |
+| Annonce de bienvenue et réponse à une réclamation. | Historique et statuts. | Catégorie, ligne, date, objet et description. |
+
+| Validation du formulaire |
+| :---: |
+| <img src="docs/captures-demo/student-complaint-submit.png" alt="Validation du formulaire" width="215"> |
+| Exemple de saisie non soumis. |
+
+### 6. Authentification et administration
+Le tableau de bord calcule les indicateurs du réseau. La gestion passe par des routes et formulaires réservés au rôle ADMIN ; aucune mutation sans permission serveur.
+
+| Connexion administration | Tableau de bord | Lignes |
+| :---: | :---: | :---: |
+| <img src="docs/captures-demo/admin-login.png" alt="Connexion administration" width="215"> | <img src="docs/captures-demo/admin-dashboard.png" alt="Tableau de bord" width="215"> | <img src="docs/captures-demo/admin-lines.png" alt="Lignes" width="215"> |
+| Compte local fictif du service transport. | Lignes, bus, départs, dossiers et navigation. | Liste, recherche, statut et création. |
+
+| Créer une ligne |
+| :---: |
+| <img src="docs/captures-demo/admin-line-form.png" alt="Créer une ligne" width="215"> |
+| Code, nom, terminus, bus et statut. |
+
+### 7. Gestion opérationnelle
+L’administration gère les arrêts avec leur ordre, les horaires par jours/sens, les bus par disponibilité et capacité. Les contraintes métiers sont validées dans l’API et la base.
+
+| Arrêts | Horaires | Bus |
+| :---: | :---: | :---: |
+| <img src="docs/captures-demo/admin-stops.png" alt="Arrêts" width="215"> | <img src="docs/captures-demo/admin-schedules.png" alt="Horaires" width="215"> | <img src="docs/captures-demo/admin-buses.png" alt="Bus" width="215"> |
+| Ligne, ordre de passage et création. | Gestion des départs et arrivées. | Disponibilité, capacité, occupation et maintenance. |
+
+### 8. Comptes et affectation des étudiants
+Création du compte, matricule, filière et ligne active. La nouvelle affectation produit une notification et est prise en compte sans que l’étudiant puisse voir l’ancienne ligne. Les adresses affichées sont des exemples fictifs, aucune activation institutionnelle.
+
+| Étudiants | Créer un étudiant | Validation |
+| :---: | :---: | :---: |
+| <img src="docs/captures-demo/admin-students.png" alt="Étudiants" width="215"> | <img src="docs/captures-demo/admin-student-form.png" alt="Créer un étudiant" width="215"> | <img src="docs/captures-demo/admin-student-submit.png" alt="Validation" width="215"> |
+| Deux comptes fictifs au nouveau domaine. | Adresse de saisie @mundiapolis.ma et matricule. | Trajet attribué, mot de passe initial et bouton Enregistrer ; formulaire non soumis. |
+
+### 9. Réclamations et annonces administratives
+Le service traite les dossiers et répond au propriétaire ; une annonce peut être enregistrée en brouillon ou publiée vers une ligne ou tout le réseau. Les formulaires capturés ici sont des exemples non soumis.
+
+| Réclamations | Traitement du dossier | Annonces |
+| :---: | :---: | :---: |
+| <img src="docs/captures-demo/admin-complaints.png" alt="Réclamations" width="215"> | <img src="docs/captures-demo/admin-complaint-form.png" alt="Traitement du dossier" width="215"> | <img src="docs/captures-demo/admin-announcements.png" alt="Annonces" width="215"> |
+| Recherche, statuts, dossiers et traitement. | Statut, réponse et envoi. | Liste des brouillons et publications. |
+
+| Nouvelle annonce |
+| :---: |
+| <img src="docs/captures-demo/admin-announcement-form.png" alt="Nouvelle annonce" width="215"> |
+| Titre, audience, message, niveau et publication. |
+
+### 10. API REST et documentation Swagger
+FastAPI expose la documentation interactive OpenAPI. Les routes authentifiées acceptent un jeton Bearer et contrôlent les permissions selon le rôle.
+
+<img src="docs/captures-demo/api-swagger.png" alt="Documentation API Swagger MUNDIABUS" width="900">
+
 
 ## Fonctionnalités principales
 
@@ -72,7 +156,7 @@ MUNDIABUS/
 ├── scripts/          # Configuration locale et démarrage
 ├── docs/             # Architecture, règles, validation, captures
 │   ├── captures-demo/
-│   └── livrables/    # Rapport PDF et présentation 3D V4
+│   └── livrables/    # Rapport PDF et présentation 3D V5
 ├── references/       # Maquettes et dossier de conception
 ├── docker-compose.yml
 └── README.md
@@ -86,19 +170,19 @@ MUNDIABUS/
 - **Règles métier** : capacité positive, occupation dans les limites, horaires cohérents, arrêt ordonné et opérations sensibles confirmées.
 - Les secrets, fichiers .env réels, bases locales, dépendances et clés privées ne sont pas publiés.
 
-## Résultats de validation (30/12/2026)
+## Résultats de validation finale (30/12/2026)
 
 | Suite | Résultat |
 | --- | :---: |
-| Pytest avec SQLite | 39/39 |
-| Pytest avec PostgreSQL | 39/39 |
+| Pytest avec SQLite | 40/40 |
+| Pytest avec PostgreSQL | 40/40 |
 | Jest (6 suites mobile) | 32/32 |
 | Playwright (parcours navigateur) | 6/6 |
 | TypeScript + ESLint | Réussis |
 | Alembic check | Aucun écart |
 | Export Expo Android | Bundle compilé, non signé |
 
-La même suite de 39 tests API a été exécutée sur deux moteurs. Six scénarios intégrés : parcours étudiant, CRUD admin, récupération simulée du mot de passe, simulation partagée, horaires GPS, affectation et occupation. La validation sur téléphone physique reste à faire.
+La même suite de 40 tests API a été exécutée sur deux moteurs. Six scénarios intégrés : parcours étudiant, CRUD admin, récupération simulée du mot de passe, simulation partagée, horaires GPS, affectation et occupation. Le test de migration des comptes fictifs confirme la conservation des IDs et affectations. La validation sur téléphone physique reste à faire.
 
 ## Récupérer le projet
 
@@ -176,11 +260,11 @@ Mot de passe commun : `Campus2026!`.
 
 | Espace | Adresse |
 | --- | --- |
-| Étudiant | sara.bennani@etudiant.demo.ma |
-| Étudiant (confidentialité) | yassine.amrani@etudiant.demo.ma |
+| Étudiant | sara.bennani@mundiapolis.ma |
+| Étudiant (confidentialité) | yassine.amrani@mundiapolis.ma |
 | Administration | admin@transport.demo.ma |
 
-Choisir l’espace correspondant sur la connexion. Le serveur contrôle les droits.
+Les adresses @mundiapolis.ma sont des identifiants fictifs locaux : aucun SSO institutionnel ni e-mail réel. Choisir l’espace correspondant sur la connexion. Le serveur contrôle les droits.
 Le bouton « Remplir le compte démo » renseigne l'adresse et le mot de passe de
 l'espace sélectionné ; cliquer ensuite sur « Se connecter ».
 

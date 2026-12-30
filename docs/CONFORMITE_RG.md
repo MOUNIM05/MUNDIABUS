@@ -38,3 +38,7 @@ remplace pas un essai visuel sur un téléphone physique.
 - Export web actuel recompilé avec succès ; 4/4 parcours Playwright réussis en 23,5 s. Téléphone physique non encore validé.
 
 Le code et les données sont destinés à une démonstration académique.
+
+
+## Dernière recette (30/12/2026)
+40/40 tests API SQLite et 40/40 PostgreSQL ; 32/32 Jest ; 6/6 parcours navigateur. La nouvelle validation porte également sur la migration idempotente des identifiants fictifs étudiants au domaine @mundiapolis.ma, sans modification des règles d’accès.

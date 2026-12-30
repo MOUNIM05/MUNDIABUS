@@ -7,7 +7,7 @@ def test_account_assignment_and_isolation(client, headers):
     for path in ('/lines/2','/stops?line_id=2','/schedules?line_id=2','/simulation?line_id=2'):
         assert client.get('/api'+path, headers=sara).status_code == 404
     assert client.get('/api/students', headers=sara).status_code == 403
-    data = dict(full_name='Étudiant Test',email='etudiant.test@etudiant.demo.ma',student_number='TEST-100',program='Génie informatique',line_id=3,password='TestDemo2026!')
+    data = dict(full_name='Étudiant Test',email='etudiant.test@mundiapolis.ma',student_number='TEST-100',program='Génie informatique',line_id=3,password='TestDemo2026!')
     assert client.post('/api/students', headers=sara, json=data).status_code == 403
     result = client.post('/api/students',headers=admin,json=data)
     assert result.status_code == 201, result.text

@@ -13,8 +13,8 @@ Suivre `README.md` pour installer les dépendances. `scripts/init-local.py` gén
 ## Résultats du 30/12/2026
 | Contrôle | Résultat |
 |---|---|
-| Pytest SQLite | 39/39 |
-| Pytest PostgreSQL | 39/39 |
+| Pytest SQLite | 40/40 |
+| Pytest PostgreSQL | 40/40 |
 | Alembic check | Aucun écart |
 | Jest | 32/32, 6 suites |
 | TypeScript et ESLint | Réussis |
@@ -26,3 +26,6 @@ Voir `docs/VALIDATION.md`, `docs/CONFORMITE_RG.md`, `docs/ARCHITECTURE.md` et le
 
 ## Limites
 Les positions, horaires, comptes et passagers sont fictifs. Aucun GPS ni trafic réel n'est mesuré. Le test sur téléphone physique n'a pas été réalisé ; l'interface mobile a été testée dans Edge à 390×844. Aucun APK/IPA signé n'est revendiqué. Un déploiement réel exige HTTPS et une validation complémentaire de sécurité et d'accessibilité.
+
+## Actualisation : 31 captures et domaine étudiant
+Les identifiants étudiants fictifs utilisent @mundiapolis.ma. Il n’existe pas de connexion SSO à l’université ni d’e-mail réel. Les deux comptes de démonstration historiques ont été migrés avec conservation de leurs identifiants.

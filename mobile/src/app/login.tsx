@@ -6,7 +6,7 @@ import { colors as c, typography } from '@/theme/tokens';
 import { go, replace } from '@/utils/navigation';
 import { loginErrors } from '@/utils/validation';
 
-const demoEmail = (admin: boolean) => admin ? 'admin@transport.demo.ma' : 'sara.bennani@etudiant.demo.ma';
+const demoEmail = (admin: boolean) => admin ? 'admin@transport.demo.ma' : 'sara.bennani@mundiapolis.ma';
 const demoPassword = 'Campus2026!';
 
 export default function Login() {

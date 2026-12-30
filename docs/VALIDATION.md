@@ -129,3 +129,14 @@ une validation de sécurité pour un déploiement en production.
 - Export Expo Android du 30 décembre : réussi, 1 427 modules, bundle Hermes 3,5 Mo ; pas un APK.
 
 - Dernier contrôle visuel : correction des rendus conditionnels React Native (aucun nœud texte vide hors Text) ; ESLint et TypeScript réussis ; 6/6 parcours navigateur relancés (1,7 min). Le scénario d'occupation/réaffectation a aussi été rejoué : réussite et captures des 48/48 et des 29 places libres.
+
+
+## Mise à jour finale du domaine étudiant et de la galerie (30 décembre 2026)
+
+- Identifiants fictifs de démonstration : étudiants au format @mundiapolis.ma ; aucun SSO institutionnel ni envoi d'e-mail réel. Deux comptes connus migrés en conservant leurs identifiants, leurs trajets et leurs données. Le domaine ne remplace pas la vérification du rôle côté serveur.
+- Test de migration du seed : préservation des IDs, affectations et nombre de comptes lors d'une seconde exécution. **40/40 Pytest SQLite** ; **40/40 Pytest PostgreSQL** (130,30 s).
+- **32/32 Jest** (six suites) ; TypeScript et ESLint réussis ; Alembic check sans écart.
+- **6/6 Playwright** (2,0 min), Edge, viewport 390 × 844. Le nouveau login Sara a été vérifié sur l'API (role STUDENT, ligne L01) et dans le navigateur.
+- 31 captures authentiques : login, profil, horaires, réclamations, notifications, administration, simulation, occupation, API Swagger. Les formulaires d'exemple de la galerie n'ont pas été soumis. Voir docs/captures-demo/ et docs/CAPTURES.md.
+- Les comptes temporaires issus des tests navigateur ont été retirés après validation ; les comptes de démonstration ont été conservés.
+- Le test sur téléphone physique reste à réaliser ; la simulation est fictive. L'export Android antérieur (bundle non signé) est un résultat de construction, pas une preuve d'installation physique.

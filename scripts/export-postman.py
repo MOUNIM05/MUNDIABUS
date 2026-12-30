@@ -10,7 +10,7 @@ from app.main import app
 schema = app.openapi()
 examples = {
     'Login': {'email': 'admin@transport.demo.ma', 'password': 'Campus2026!'},
-    'ForgotPassword': {'email': 'sara.bennani@etudiant.demo.ma'},
+    'ForgotPassword': {'email': 'sara.bennani@mundiapolis.ma'},
     'LineIn': {'code': 'L99', 'name': 'Ligne test', 'terminus': 'Campus Mundiapolis', 'status': 'ACTIVE'},
     'StopIn': {'name': 'Arrêt test', 'line_id': 1, 'position': 1, 'latitude': 33.57, 'longitude': -7.58},
     'BusIn': {'code': 'MB-99', 'plate': 'DEMO-099', 'capacity': 48, 'status': 'AVAILABLE'},

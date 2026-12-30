@@ -198,3 +198,16 @@ def test_finished_simulation_does_not_block_bus_maintenance(client, headers, dat
     simulation = client.get(f'/api/simulation?line_id={line_id}', headers=headers['admin']).json()
     assert simulation['finished'] and not simulation['active'] and simulation['progress'] == 1
     assert client.put('/api/buses/4', headers=headers['admin'], json={'code': 'MB-04', 'plate': 'DEMO-004', 'capacity': 48, 'status': 'MAINTENANCE'}).status_code == 200
+
+def test_seed_migrates_known_demo_students_without_changing_ids(database):
+    with database.begin() as db:
+        students = list(db.scalars(select(User).where(User.role == 'STUDENT')))
+        before = {student.student_number: (student.id, student.line_id) for student in students}
+        for student in students:
+            student.email = student.email.replace('@mundiapolis.ma', '@etudiant.demo.ma')
+        db.flush()
+        seed(db)
+        actual = list(db.scalars(select(User).where(User.role == 'STUDENT')))
+        assert {student.student_number: (student.id, student.line_id) for student in actual} == before
+        assert all(student.email.endswith('@mundiapolis.ma') for student in actual)
+        assert db.scalar(select(func.count()).select_from(User).where(User.role == 'STUDENT')) == len(students)
