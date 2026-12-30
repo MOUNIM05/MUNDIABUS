@@ -107,7 +107,7 @@ git clone https://github.com/MOUNIM05/MUNDIABUS.git
 cd MUNDIABUS
 ```
 
-Le dépôt est privé : utiliser un compte GitHub autorisé. Les instructions détaillées de démarrage et les comptes fictifs suivent.
+Le dépôt est public : le clonage en lecture est accessible sans invitation. Les instructions détaillées de démarrage et les comptes fictifs suivent.
 
 ---
 
