@@ -1,0 +1,11 @@
+import { View } from 'react-native';
+import { Button, Card, Heading, Note, Page, ResourceState, Row, T } from '@/components/ui-kit';
+import { useResource } from '@/hooks/useResource';
+import { Dashboard } from '@/types/domain';
+import { colors as c, typography } from '@/theme/tokens';
+import { go } from '@/utils/navigation';
+
+export default function DashboardScreen() {
+  const resource = useResource<Dashboard>('/dashboard'); const data = resource.data;
+  return <Page back={false}><T style={{ color: c.blue, fontSize: 12, marginTop: 12 }}>ESPACE ADMINISTRATION</T><T style={typography.title}>Le réseau,{'\n'}en un regard.</T><Note>{new Date().toLocaleDateString('fr-MA', { timeZone: 'Africa/Casablanca', weekday: 'long', day: 'numeric', month: 'long' })} · données fictives</Note><ResourceState {...resource} hasData={Boolean(data)} />{data && <><Row style={{ alignItems: 'stretch' }}><Card tone="dark" style={{ flex: 1, padding: 18 }}><T style={{ ...typography.hero, color: c.white }}>{data.active_lines}</T><T style={{ color: c.white, fontSize: 12 }}>Lignes actives</T><T style={{ color: c.accent, fontSize: 12 }}>{data.stops} arrêts</T></Card><Card tone="dark" style={{ flex: 1, padding: 18 }}><T style={{ ...typography.hero, color: c.white }}>{data.available_buses}</T><T style={{ color: c.white, fontSize: 12 }}>Bus disponibles</T><T style={{ color: c.accent, fontSize: 12 }}>{data.maintenance_buses} en maintenance</T></Card></Row><Row style={{ alignItems: 'stretch' }}><Card style={{ flex: 1, padding: 18 }}><Heading>{data.schedules}</Heading><Note>Départs planifiés</Note></Card><Card style={{ flex: 1, padding: 18 }}><Heading>{data.open_complaints}</Heading><Note>Dossiers ouverts</Note></Card></Row></>}<Heading>Piloter le transport</Heading>{[[['lines', 'Lignes'], ['stops', 'Arrêts']], [['schedules', 'Horaires'], ['buses', 'Bus']], [['complaints', 'Réclamations'], ['announcements', 'Annonces']], [['students', 'Étudiants']]].map((row, index) => <Row key={index}>{row.map(([resourceName, title]) => <View key={resourceName} style={{ flex: 1 }}><Button title={title} kind="secondary" onPress={() => go(`/admin/${resourceName}`)} /></View>)}</Row>)}<Button title="Ouvrir la Simulation GPS" kind="secondary" onPress={() => go('/admin/simulation')} /></Page>;
+}
